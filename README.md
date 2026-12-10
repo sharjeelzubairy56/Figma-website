@@ -8,17 +8,21 @@
 ![React Router](https://img.shields.io/badge/React_Router-v7-CA4245?logo=reactrouter&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?logo=vercel&logoColor=white)
 
+[Live storefront](https://figma-website-smoky.vercel.app/)
+
 ---
 
 ## About
 
-SHOP.CO takes a Figma e-commerce design and rebuilds it as an actual working app — product browsing, cart, and checkout wired up with real client-side routing and shared state, not static mockups. It's a hands-on project for practicing React fundamentals (hooks, Context, routing) by shipping something real, end to end.
+SHOP.CO rebuilds a Figma e-commerce design as a frontend demo with product browsing, a shopping cart and a checkout step, using client-side routing. It is a hands-on project for practicing React fundamentals by building something end to end.
 
 ## Features
 
 - Storefront UI translated from Figma into responsive React components
-- Client-side routing between pages (Home, Shop, Cart, Checkout, etc.) via React Router
-- Cart and checkout state shared across routes with React Context (`useContext`) instead of prop drilling
+- Product views load sample products from Fake Store API, so they depend on that external service
+- Client-side routing between pages (`/`, `/Shop`, `/ItemDetails`, `/Cart`, `/NewArrivals`, `/TopSelling`, `/Error`, `/OnSale`, `/Ending`) via React Router
+- `App.jsx` holds `cartItems` in React state and shares it and its setter through `SIZE.Provider`
+- "Go To Checkout" opens a thank-you page. The demo does not collect payments, create backend orders or fulfill purchases
 - Utility-first styling with Tailwind CSS v4
 
 ## Tech Stack
@@ -26,69 +30,74 @@ SHOP.CO takes a Figma e-commerce design and rebuilds it as an actual working app
 | Layer | Tool |
 |---|---|
 | UI | React (Vite) |
-| Routing | React Router DOM `^7.18.1` |
-| Styling | Tailwind CSS `^4.3.3` + `@tailwindcss/vite` |
-| HTTP client | Axios `^1.18.1` |
+| Routing | React Router DOM |
+| Styling | Tailwind CSS + @tailwindcss/vite |
 | Hosting | Vercel |
-| IDE | Visual Studio (`.slnx` / `.esproj`) |
+| HTTP client | Axios |
 
 ## Getting Started
 
 ### Prerequisites
-- Node.js 20+ (required by Tailwind CSS v4)
-- npm
+- Node.js and npm
 
-### Install & run
-```bash
-git clone <your-repo-url>
-cd Figma-website/Figma-website   # folder that contains package.json
-npm install
-npm run dev
-```
-Runs at `http://localhost:5173` by default.
+### Install and run
+
+    git clone https://github.com/sharjeelzubairy56/Figma-website.git
+    cd Figma-website/figma-website
+    npm install
+    npm run dev
+
+The development server is configured for http://localhost:54482. Open the URL printed by Vite.
 
 ### Build for production
-```bash
-npm run build
-npm run preview   # sanity-check the production build locally
-```
 
-### Opening in Visual Studio
-The repo is set up as a VS solution — open `Figma-website.slnx` directly and Visual Studio loads the project through `figma-website.esproj`. Use the built-in **Git Changes** panel for source control if you'd rather not touch the CLI.
+    npm run build
+    npm run preview
 
 ## Project Structure
 
-```text
-Figma-website/                 ← repo root (solution)
-├── Figma-website.slnx         ← Visual Studio solution file
-├── Figma-website/             ← Vite + React app
-│   ├── figma-website.esproj
-│   ├── package.json
-│   ├── vite.config.js
-│   ├── index.html
-│   └── src/
-│       ├── components/
-│       ├── pages/
-│       ├── context/           ← CartContext, etc.
-│       ├── App.jsx
-│       └── main.jsx
-├── .gitattributes
-├── .gitignore
-└── README.md
-```
-> Adjust the `src/` layout above to match what's actually there — this reflects the general shape, not a confirmed file listing.
+    src/
+        assets/
+            TopSelling.jsx
+            figma.png
+            figmaimage.jpg
+            hero.png
+            hovered.jpg
+            react.svg
+            vite.svg
+        mycomponents/
+            Navbar.jsx
+        App.css
+        App.jsx
+        Browse.jsx
+        Cart.jsx
+        Context.jsx
+        Ending.jsx
+        Error.jsx
+        Filter.jsx
+        Footer.jsx
+        HappyCustomers.jsx
+        ItemDetails.jsx
+        NewArrivals.jsx
+        OnSale.jsx
+        RealFooter.jsx
+        Shop.jsx
+        Tailwind.css
+        TopSelling.jsx
+        Universal.jsx
+        index.css
+        main.jsx
 
 ## Development Notes
 
-- **CSS collisions:** Tailwind's Preflight reset clashed with existing component styles, so component-specific classes are prefixed (e.g. `rf-`) to keep them isolated.
-- **Case sensitivity:** Vercel builds on Linux, which is case-sensitive for filenames and imports even when local Windows dev isn't — a mismatch here has broken builds before, so import paths are kept exact-case.
-- **Shared cart state:** Cart and checkout talk to each other through a `CartContext` provider instead of passing props down through every route.
+- RealFooter.jsx uses component-specific classes such as `rf-display` and `rf-newsletter`, styled in App.css.
+- Case sensitivity: Vercel builds on Linux, which is case-sensitive for filenames and imports even when local Windows development is not, so import paths are kept exact-case.
+- ItemDetails.jsx and Cart.jsx access the shared cart through the context defined in Context.jsx.
 
 ## License
 
-Personal/educational project — no license applied yet.
+Personal/educational project, no license applied yet.
 
 ## Author
 
-**Sharjeel Zubairy**
-BS Artificial Intelligence, FAST-NUCES Lahore
+**Muhammad Sharjeel Zubairy**, BS Artificial Intelligence, FAST-NUCES Lahore
